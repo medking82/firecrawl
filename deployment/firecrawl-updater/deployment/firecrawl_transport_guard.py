@@ -380,6 +380,49 @@ TRANSPORT_PROFILES["v2.11.870"] = {
         _build_root + 'config.js': 'ce7c8ac4a72e45592b432d72ea71993efeab38c6d00e031e7c7b963a3e43cbca',
     },
 }
+# Frozen transport audit: deployment/firecrawl-transport-20261129-v880.json.
+# Upstream #6108 (oxlint/oxfmt) restyles every guarded file; safeFetch now fails closed
+# when the connect socket is not a net.Socket. Dependencies and undici tree equal v2.11.870.
+_v870 = TRANSPORT_PROFILES["v2.11.870"]
+TRANSPORT_PROFILES["v2.11.880"] = {
+    'receipt_sha256': '85d58861fc78779aace1e446f17ab76aa9e9eaca55008baf0720e1c3ea295947',
+    'dependencies': dict(_v870['dependencies']),
+    'undici_lib_sha256': _v870['undici_lib_sha256'],
+    'hashes': _v870['hashes'] | {
+        _build_root + 'scraper/scrapeURL/engines/index.js': '43fa9ef4bbb7a0dff2f663bc9d7876aa340e84dc906078fa7f37b83304d3ea0e',
+        _build_root + 'scraper/scrapeURL/engines/utils/safeFetch.js': 'a75db223b151e9d0f5ed5a682527d8e24d7605dbe39b76e052eaa83f4d5decc7',
+        _build_root + 'scraper/scrapeURL/engines/utils/downloadFile.js': 'eaac17c5937f484ce04530cc47f53bf92947f918d35b344cbad99d0707b801bc',
+        _build_root + 'scraper/scrapeURL/engines/fetch/index.js': '45f6048e02620557995acd455ef04eda0d230f9651e8028bab0b253832281b1e',
+        _build_root + 'scraper/scrapeURL/engines/pdf/index.js': '621e66e7865f8fb0a981e8c8ed5cc23836bea3d063dfdfbc23cf9db159927fc2',
+        _build_root + 'scraper/scrapeURL/engines/document/index.js': '1e6eaf5f41ddb8777cc95a9419527f1f406cfa46c5766aa399342f0eb94328f3',
+        _build_root + 'scraper/scrapeURL/index.js': '9e60e255f762eda986aa1272377924457b51427daaa24b51195d733b2b3679c4',
+        _build_root + 'controllers/v2/types.js': '8e9cc53e8760d7ef22670c2ad2a071365977af232cd2571bbbf9c26557f7c0ff',
+    },
+    'syntax_hashes': _v870['syntax_hashes'] | {
+        _build_root + 'config.js': '5ca6fe70b26d730ff23f9e6f19b28459175269bd036c66e0e896c01740a9c7d2',
+        _build_root + 'controllers/v2/types.js': 'cd04b4a4e45d71cb372d53b59e6cb76ce9c4d200964e947d3a557e2f8468cbfb',
+        _build_root + 'harness.js': '0a92c97cb8049026475ee8e6df4a011d2825ebfce606468b28b849c38286dabf',
+        _build_root + 'index.js': 'd0543fbdcd54cadccadc82d0c90174f7915cc8e97f80d5d44b9fe590d0405361',
+        _build_root + 'scraper/scrapeURL/engines/document/index.js': '5b75d1e764f00f5f39afa42c324b5ecbb5c85a0eb4c59050ffe05bee8c4accc4',
+        _build_root + 'scraper/scrapeURL/engines/fetch/index.js': '9d6623d7f9b3c37de2b0c4e8d620ab1bbd5e2a422a12d3838989341d9746ef00',
+        _build_root + 'scraper/scrapeURL/engines/index.js': 'dea92503356d2449b114d3829c1b09739f55fe60fda28af08d5e6f7d804dcc04',
+        _build_root + 'scraper/scrapeURL/engines/pdf/index.js': '30343ef1a84746803c5f328bccf1cf5dfde9232fbbcdc05de642809f14e0e806',
+        _build_root + 'scraper/scrapeURL/engines/utils/downloadFile.js': '51b45b6e121942b9504d9d26d1f7ce8b664af5d10696551d76c463baa7d032ba',
+        _build_root + 'scraper/scrapeURL/engines/utils/safeFetch.js': '7d99d575ce40a39bf11b48f5d205571b1bf45d41b38d267ad31fb0e4a5267c65',
+        _build_root + 'scraper/scrapeURL/engines/utils/specialtyHandler.js': '0114b18785e060a39148730d817a623e9132ba7e73e571e4c1a1ce17abc0ab35',
+        _build_root + 'scraper/scrapeURL/error.js': '8e471e30a0d8ee5255c931faf4ecd2b10d631f80a3a4d49dbe91911613eb11cd',
+        _build_root + 'scraper/scrapeURL/hooks.js': '907c8ad7d7f6af8121dcc0f8e0cac233851b567316f0814d46bc8083b2543570',
+        _build_root + 'scraper/scrapeURL/index.js': '413f14b82eb782fd269e305a3f3ad031253d88c0665b580f9e5eee1b58e39f32',
+        _build_root + 'service/core-parts.js': '8db5067cd7aca9233363da97e48b930ccb66c51004ce71f6398d021760d8f6fd',
+        _build_root + 'service/defaults.js': '5e15dbaa63a4ec997fd53c570d77e1e6ea9f4a8314f45807bdcec4380fc153e0',
+        _build_root + 'service/engines.js': '1367222813454b3e799a5c8121a33cc17ba3ea218f007ccb59eace0838654865',
+        _build_root + 'service/hooks.js': '8943a3439f62bad3eb0626be8e622faeb3a222b33e9a86dbbc501a0c638be160',
+        _build_root + 'service/http.js': '5df09c0384cab03f9a509a11db0c42c1c4cc74ef83d736a1df8dd0d5b322ff62',
+        _build_root + 'service/modules.js': '5615213e82d50f4f8db5324e782628104356ceb34b7940063367c837a25a0485',
+        _build_root + 'service/request.js': 'dd885fade285d298bedda08bd287126685c8230ebb81ed85a5bbc08454043876',
+        _build_root + 'service/service.js': '1e8bc0401d003bac734228bc0e0f40af6cf9b7d25b5ba903665cbc5df95e17ac',
+    },
+}
 EXPECTED_PREDICATES = {
     "ALLOW_LOCAL_WEBHOOKS_true": False,
     "PROXY_SERVER_nonempty": False,

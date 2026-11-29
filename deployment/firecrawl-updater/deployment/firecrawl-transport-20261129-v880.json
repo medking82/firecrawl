@@ -1,0 +1,68 @@
+{
+  "schema": 2,
+  "profile": "v2.11.880",
+  "scope": "Public static-fetch, open-source engine set (document, fetch, pdf, playwright, wikipedia), service module defaults and request validation. v2.11.880 adopts oxlint/oxfmt upstream (#6108, 6a658149c): import restyling, node: specifiers and lint autofixes across every guarded file, plus a fail-closed socket read in the safeFetch post-connect check.",
+  "source_commit": "3f8516d05457306f5561e12eeb8a63f9d416a673",
+  "baseline_profile": "v2.11.870",
+  "candidate_api_image": "sha256:f58cea32519ed9334b06c716a43c997e91bab40c0011e10d9d99648d7dd71dd9",
+  "candidate_manifest_digest": "sha256:da3aa37a94394c9f259555ce0f027ab10190764fb7e45c139697880f6aaf4a90",
+  "export_archive_sha256": "c9b93e431a55af471db151e57460b73f9f7796386df1bc155761c17f07279d70",
+  "export_file_count": 817,
+  "qualification_host": "Mac mini Lima guest (arm64), rootless podman isolated container (--network=none, --read-only, --cap-drop=all) on the candidate image",
+  "dependencies": {
+    "node_major": "22",
+    "undici": "7.30.1",
+    "ipaddr_js": "2.2.0"
+  },
+  "undici_lib_sha256": "213bda9bf7c6860b6714484b606b431c7bdbe4652a20be22e3e20e8b96e1187c",
+  "dependency_tree_counts": {
+    "undici_lib": "116"
+  },
+  "hosted_shell": "absent",
+  "unchanged_bytes": [
+    "ipaddr.js",
+    "undici/client.js"
+  ],
+  "review": [
+    "undici 7.30.1, ipaddr.js 2.2.0, node 22 and the undici lib tree (116 files) equal v2.11.870; undici/client.js and ipaddr.js are byte-identical; lib/exchange.js stays absent.",
+    "8 of 11 compiled transport files and 14 syntax-only helper files changed, all from upstream 6a658149c (#6108 oxlint/oxfmt) plus #5523 (BULL_AUTH_KEY_PATH_ROUTES default false) and TeamFlags field removals.",
+    "safeFetch post-connect check now reads the socket via getOwnPropertyDescriptor and destroys the client with InsecureConnectionError when it is not a net.Socket (fail closed); isIPPrivate, the private-literal interceptor, redirect interceptor and TLS setting are unchanged.",
+    "No added fetch/undici/axios/http/net/tls/child_process/WebSocket use and no new config keys or process.env reads in v2.11.870..3f8516d0 non-test apps/api/src.",
+    "All 386 compiled .js files in the candidate image's /app/dist, including the 24 present audited files, are byte-identical to a TypeScript 6.0.3 program emit of tag v2.11.880 with the project tsconfig; harness.js and service/defaults.js need module NodeNext because they keep dynamic import().",
+    "ghcr.io tag 2.11.880 resolved on 2026-11-29 to manifest list sha256:cb8c47bbeb759ebd16edd7f76425dadece8df79d104bd545e52c1b3382d2257d; its linux/arm64 entry is candidate_manifest_digest, whose config digest is candidate_api_image."
+  ],
+  "hash_overrides": {
+    "/app/dist/src/controllers/v2/types.js": "8e9cc53e8760d7ef22670c2ad2a071365977af232cd2571bbbf9c26557f7c0ff",
+    "/app/dist/src/scraper/scrapeURL/engines/document/index.js": "1e6eaf5f41ddb8777cc95a9419527f1f406cfa46c5766aa399342f0eb94328f3",
+    "/app/dist/src/scraper/scrapeURL/engines/fetch/index.js": "45f6048e02620557995acd455ef04eda0d230f9651e8028bab0b253832281b1e",
+    "/app/dist/src/scraper/scrapeURL/engines/index.js": "43fa9ef4bbb7a0dff2f663bc9d7876aa340e84dc906078fa7f37b83304d3ea0e",
+    "/app/dist/src/scraper/scrapeURL/engines/pdf/index.js": "621e66e7865f8fb0a981e8c8ed5cc23836bea3d063dfdfbc23cf9db159927fc2",
+    "/app/dist/src/scraper/scrapeURL/engines/utils/downloadFile.js": "eaac17c5937f484ce04530cc47f53bf92947f918d35b344cbad99d0707b801bc",
+    "/app/dist/src/scraper/scrapeURL/engines/utils/safeFetch.js": "a75db223b151e9d0f5ed5a682527d8e24d7605dbe39b76e052eaa83f4d5decc7",
+    "/app/dist/src/scraper/scrapeURL/index.js": "9e60e255f762eda986aa1272377924457b51427daaa24b51195d733b2b3679c4"
+  },
+  "syntax_overrides": {
+    "/app/dist/src/config.js": "5ca6fe70b26d730ff23f9e6f19b28459175269bd036c66e0e896c01740a9c7d2",
+    "/app/dist/src/controllers/v2/types.js": "cd04b4a4e45d71cb372d53b59e6cb76ce9c4d200964e947d3a557e2f8468cbfb",
+    "/app/dist/src/harness.js": "0a92c97cb8049026475ee8e6df4a011d2825ebfce606468b28b849c38286dabf",
+    "/app/dist/src/index.js": "d0543fbdcd54cadccadc82d0c90174f7915cc8e97f80d5d44b9fe590d0405361",
+    "/app/dist/src/scraper/scrapeURL/engines/document/index.js": "5b75d1e764f00f5f39afa42c324b5ecbb5c85a0eb4c59050ffe05bee8c4accc4",
+    "/app/dist/src/scraper/scrapeURL/engines/fetch/index.js": "9d6623d7f9b3c37de2b0c4e8d620ab1bbd5e2a422a12d3838989341d9746ef00",
+    "/app/dist/src/scraper/scrapeURL/engines/index.js": "dea92503356d2449b114d3829c1b09739f55fe60fda28af08d5e6f7d804dcc04",
+    "/app/dist/src/scraper/scrapeURL/engines/pdf/index.js": "30343ef1a84746803c5f328bccf1cf5dfde9232fbbcdc05de642809f14e0e806",
+    "/app/dist/src/scraper/scrapeURL/engines/utils/downloadFile.js": "51b45b6e121942b9504d9d26d1f7ce8b664af5d10696551d76c463baa7d032ba",
+    "/app/dist/src/scraper/scrapeURL/engines/utils/safeFetch.js": "7d99d575ce40a39bf11b48f5d205571b1bf45d41b38d267ad31fb0e4a5267c65",
+    "/app/dist/src/scraper/scrapeURL/engines/utils/specialtyHandler.js": "0114b18785e060a39148730d817a623e9132ba7e73e571e4c1a1ce17abc0ab35",
+    "/app/dist/src/scraper/scrapeURL/error.js": "8e471e30a0d8ee5255c931faf4ecd2b10d631f80a3a4d49dbe91911613eb11cd",
+    "/app/dist/src/scraper/scrapeURL/hooks.js": "907c8ad7d7f6af8121dcc0f8e0cac233851b567316f0814d46bc8083b2543570",
+    "/app/dist/src/scraper/scrapeURL/index.js": "413f14b82eb782fd269e305a3f3ad031253d88c0665b580f9e5eee1b58e39f32",
+    "/app/dist/src/service/core-parts.js": "8db5067cd7aca9233363da97e48b930ccb66c51004ce71f6398d021760d8f6fd",
+    "/app/dist/src/service/defaults.js": "5e15dbaa63a4ec997fd53c570d77e1e6ea9f4a8314f45807bdcec4380fc153e0",
+    "/app/dist/src/service/engines.js": "1367222813454b3e799a5c8121a33cc17ba3ea218f007ccb59eace0838654865",
+    "/app/dist/src/service/hooks.js": "8943a3439f62bad3eb0626be8e622faeb3a222b33e9a86dbbc501a0c638be160",
+    "/app/dist/src/service/http.js": "5df09c0384cab03f9a509a11db0c42c1c4cc74ef83d736a1df8dd0d5b322ff62",
+    "/app/dist/src/service/modules.js": "5615213e82d50f4f8db5324e782628104356ceb34b7940063367c837a25a0485",
+    "/app/dist/src/service/request.js": "dd885fade285d298bedda08bd287126685c8230ebb81ed85a5bbc08454043876",
+    "/app/dist/src/service/service.js": "1e8bc0401d003bac734228bc0e0f40af6cf9b7d25b5ba903665cbc5df95e17ac"
+  }
+}

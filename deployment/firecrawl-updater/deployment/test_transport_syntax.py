@@ -19,7 +19,8 @@ spec.loader.exec_module(guard)
 
 class SyntaxAdmissionTests(unittest.TestCase):
     def test_v869_profile_matches_reviewed_receipt(self):
-        for filename in ('firecrawl-transport-20261126-v869.json', 'firecrawl-transport-20261126-v870.json'):
+        for filename in ('firecrawl-transport-20261126-v869.json', 'firecrawl-transport-20261126-v870.json',
+                         'firecrawl-transport-20261129-v880.json'):
             with self.subTest(receipt=filename):
                 contents = PATH.with_name(filename).read_bytes()
                 receipt = json.loads(contents)
